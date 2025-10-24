@@ -1,0 +1,411 @@
+<%- contentFor('HeaderCss') %>
+
+<%- include("../partials/title-meta", {"title": "Admin Products"}) %>
+<!-- gridjs css -->
+<link rel="stylesheet" href="/assets/libs/gridjs/theme/mermaid.min.css">
+<%- contentFor('body') %>
+<%- include("../partials/page-title", {"pagetitle": "Tables", "title": "Admin Products"}) %>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Admin Products</h4>
+            </div><!-- end card header -->
+            <div class="card-body">
+                <% if (user && user.role === 'admin') { %>
+                <button type="button" class="btn btn-primary waves-effect waves-light mb-3" data-bs-toggle="modal"
+                        data-bs-target="#myModal">Add product
+                </button>
+
+                    <% } %>
+                <div id="filters" class="mb-4">
+                    <!-- À placer dans la div #filters -->
+                    <div class="row g-2">
+                        <div class="col">
+                            <label for="priceMinFilter" class="form-label">Price</label>
+                            <input id="priceMinFilter" type="number" class="form-control mb-2" placeholder="Min">
+                            <input id="priceMaxFilter" type="number" class="form-control" placeholder="Max">
+                        </div>
+                        <div class="col">
+                            <label for="caratMinFilter" class="form-label">Carat</label>
+                            <input id="caratMinFilter" type="number" step="0.01" class="form-control mb-2" placeholder="Min">
+                            <input id="caratMaxFilter" type="number" step="0.01" class="form-control" placeholder="Max">
+                        </div>
+                        <div class="col">
+                            <label for="shapeFilter" class="form-label">Forme</label>
+                            <select id="shapeFilter" class="form-select">
+                                <option value="">Shape</option>
+                                <option value="Round">Round</option>
+                                <option value="Princess">Princess</option>
+                                <option value="Emerald">Emerald</option>
+                                <option value="Asscher">Asscher</option>
+                                <option value="Marquise">Marquise</option>
+                                <option value="Oval">Oval</option>
+                                <option value="Radiant">Radiant</option>
+                                <option value="Pear">Pear</option>
+                                <option value="Cushion">Cushion</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="colorFilter" class="form-label">Couleur</label>
+                            <select id="colorFilter" class="form-select">
+                                <option value="">Couleur</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="G">G</option>
+                                <option value="H">H</option>
+                                <option value="I">I</option>
+                                <option value="J">J</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="clarityFilter" class="form-label">Clarté</label>
+                            <select id="clarityFilter" class="form-select">
+                                <option value="">Clarté</option>
+                                <option value="FL">FL</option>
+                                <option value="IF">IF</option>
+                                <option value="VVS1">VVS1</option>
+                                <option value="VVS2">VVS2</option>
+                                <option value="VS1">VS1</option>
+                                <option value="VS2">VS2</option>
+                                <option value="SI1">SI1</option>
+                                <option value="SI2">SI2</option>
+                                <option value="I1">I1</option>
+                                <option value="I2">I2</option>
+                                <option value="I3">I3</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="cutFilter" class="form-label">Cut</label>
+                            <select id="cutFilter" class="form-select">
+                                <option value="">Cut</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="polishFilter" class="form-label">Polish</label>
+                            <select id="polishFilter" class="form-select">
+                                <option value="">Polish</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="symmetryFilter" class="form-label">Symmetry</label>
+                            <select id="symmetryFilter" class="form-select">
+                                <option value="">Symmetry</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="fluorescenceFilter" class="form-label">Fluorescence</label>
+                            <select id="fluorescenceFilter" class="form-select">
+                                <option value="">Fluorescence</option>
+                                <option value="None">None</option>
+                                <option value="Faint">Faint</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Strong">Strong</option>
+                                <option value="Very Strong">Very Strong</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="certificateFilter" class="form-label">Certificat</label>
+                            <select id="certificateFilter" class="form-select">
+                                <option value="">Certificat</option>
+                                <option value="GIA">GIA</option>
+                                <option value="IGI">IGI</option>
+                                <option value="HRD">HRD</option>
+                                <option value="AGS">AGS</option>
+                                <option value="EGL">EGL</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div id="table-gridjs"></div>
+            </div>
+            <!-- end card body -->
+        </div>
+        <!-- end card -->
+    </div>
+    <!-- end col -->
+</div>
+<!-- end row -->
+
+<!-- sample modal content -->
+<div id="myModal" class="modal fade" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true"
+     data-bs-scroll="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="myModalLabel">Default Modal Heading</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="createProductForm" method="POST" action="/admin/products/create">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Prix</label>
+                        <input type="number" class="form-control" id="price" name="price" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="carat" class="form-label">Carat</label>
+                        <input type="number" step="0.01" class="form-control" id="carat" name="carat" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label for="shape" class="form-label">Forme</label>
+                            <select class="form-select" id="shape" name="shape" required>
+                                <option value="">Choisir...</option>
+                                <option value="Round">Round</option>
+                                <option value="Princess">Princess</option>
+                                <option value="Emerald">Emerald</option>
+                                <option value="Asscher">Asscher</option>
+                                <option value="Marquise">Marquise</option>
+                                <option value="Oval">Oval</option>
+                                <option value="Radiant">Radiant</option>
+                                <option value="Pear">Pear</option>
+                                <option value="Cushion">Cushion</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="color" class="form-label">Couleur</label>
+                            <select class="form-select" id="color" name="color" required>
+                                <option value="">Choisir...</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="G">G</option>
+                                <option value="H">H</option>
+                                <option value="I">I</option>
+                                <option value="J">J</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="clarity" class="form-label">Clarté</label>
+                            <select class="form-select" id="clarity" name="clarity" required>
+                                <option value="">Clarté</option>
+                                <option value="FL">FL</option>
+                                <option value="IF">IF</option>
+                                <option value="VVS1">VVS1</option>
+                                <option value="VVS2">VVS2</option>
+                                <option value="VS1">VS1</option>
+                                <option value="VS2">VS2</option>
+                                <option value="SI1">SI1</option>
+                                <option value="SI2">SI2</option>
+                                <option value="I1">I1</option>
+                                <option value="I2">I2</option>
+                                <option value="I3">I3</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label for="cut" class="form-label">Cut</label>
+                            <select class="form-select" id="cut" name="cut" required>
+                                <option value="">Choisir...</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="polish" class="form-label">Polish</label>
+                            <select class="form-select" id="polish" name="polish" required>
+                                <option value="">Choisir...</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="symmetry" class="form-label">Symmetry</label>
+                            <select class="form-select" id="symmetry" name="symmetry" required>
+                                <option value="">Choisir...</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fluorescence" class="form-label">Fluorescence</label>
+                        <select class="form-select" id="fluorescence" name="fluorescence" required>
+                            <option value="">Choisir...</option>
+                            <option value="None">None</option>
+                            <option value="Faint">Faint</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Strong">Strong</option>
+                            <option value="Very Strong">Very Strong</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="certificate" class="form-label">Certificat</label>
+                        <input type="text" class="form-control" id="certificate" name="certificate" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Créer le produit</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<!-- sample modal content -->
+<div id="modalSSDiam" class="modal fade" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true"
+     data-bs-scroll="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="myModalLabel">Default Modal Heading</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="importFromSSdiam" method="POST" action="/products-importFromSSdiam" enctype="multipart/form-data">                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="ssdiamFile" class="form-label">Fichier SSDiam</label>
+                        <input type="file" class="form-control" id="ssdiamFile" name="ssdiamFile" accept=".csv,.xlsx,.xls">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Créer le produit</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+
+<%- contentFor('FooterJs') %>
+<!-- gridjs js -->
+<script src="/assets/libs/gridjs/gridjs.umd.js"></script>
+<style>
+    .table-striped tbody tr:nth-child(even) {
+        background-color: #f8f9fa!important;
+    }
+
+    .table-striped tbody tr:nth-child(odd) {
+        background-color: #ffffff!important;
+    }
+
+
+    .table-striped tbody td {
+        background-color: #ffffff00!important;
+    }
+</style>
+<script>
+    const productColumns = [
+        "price",
+        "carat",
+        "shape",
+        "color",
+        "clarity",
+        "cut",
+        "polish",
+        "symmetry",
+        "fluorescence",
+        "certificate",
+        "certificateNumber",
+        "action"
+    ];
+
+    const products = <%- JSON.stringify(products) %>;
+    const data = products.map(p => [
+        p.price,
+        p.carat,
+        p.shape,
+        p.color,
+        p.clarity,
+        p.cut,
+        p.polish,
+        p.symmetry,
+        p.fluorescence,
+        p.certificate,
+        p.certificateNumber,
+        gridjs.html(`<a href="/products/${encodeURIComponent(p._id)}" class="btn btn-sm btn-info">Détail</a>`)
+    ]);
+
+    // Initialisation des inputs
+    const priceMinFilter = document.getElementById('priceMinFilter');
+    const priceMaxFilter = document.getElementById('priceMaxFilter');
+    const caratMinFilter = document.getElementById('caratMinFilter');
+    const caratMaxFilter = document.getElementById('caratMaxFilter');
+    const shapeFilter = document.getElementById('shapeFilter');
+    const colorFilter = document.getElementById('colorFilter');
+    const clarityFilter = document.getElementById('clarityFilter');
+    const cutFilter = document.getElementById('cutFilter');
+    const polishFilter = document.getElementById('polishFilter');
+    const symmetryFilter = document.getElementById('symmetryFilter');
+    const fluorescenceFilter = document.getElementById('fluorescenceFilter');
+    const certificateFilter = document.getElementById('certificateFilter');
+    // ... autres filtres ...
+
+    function filterData() {
+        return data.filter(row =>
+            (!priceMinFilter.value || row[0] >= Number(priceMinFilter.value)) &&
+            (!priceMaxFilter.value || row[0] <= Number(priceMaxFilter.value)) &&
+            (!caratMinFilter.value || row[1] >= Number(caratMinFilter.value)) &&
+            (!caratMaxFilter.value || row[1] <= Number(caratMaxFilter.value)) &&
+            (!shapeFilter.value || row[2] === shapeFilter.value) &&
+            (!colorFilter.value || row[3] === colorFilter.value) &&
+            (!clarityFilter.value || row[4] === clarityFilter.value) &&
+            (!cutFilter.value || row[5] === cutFilter.value) &&
+            (!polishFilter.value || row[6] === polishFilter.value) &&
+            (!symmetryFilter.value || row[7] === symmetryFilter.value) &&
+            (!fluorescenceFilter.value || row[8] === fluorescenceFilter.value) &&
+            (!certificateFilter.value || row[9].toString().includes(certificateFilter.value))
+        );
+    }
+
+
+
+    let gridInstance = null;
+
+    function renderGrid() {
+        if (gridInstance) {
+            gridInstance.destroy();
+        }
+        gridInstance = new gridjs.Grid({
+            columns: productColumns,
+            pagination: {limit: 20},
+            sort: true,
+            data: filterData(),
+            className: {
+                table: 'table-striped'
+            }
+        });
+        gridInstance.render(document.getElementById("table-gridjs"));
+    }
+
+    priceMinFilter.addEventListener('input', renderGrid);
+    priceMaxFilter.addEventListener('input', renderGrid);
+    caratMinFilter.addEventListener('input', renderGrid);
+    caratMaxFilter.addEventListener('input', renderGrid);
+    shapeFilter.addEventListener('input', renderGrid);
+    colorFilter.addEventListener('change', renderGrid);
+    clarityFilter.addEventListener('change', renderGrid);
+    cutFilter.addEventListener('change', renderGrid);
+    polishFilter.addEventListener('change', renderGrid);
+    symmetryFilter.addEventListener('change', renderGrid);
+    fluorescenceFilter.addEventListener('change', renderGrid);
+    certificateFilter.addEventListener('change', renderGrid);
+    // ... autres listeners ...
+
+    renderGrid();
+</script>
+
+
+

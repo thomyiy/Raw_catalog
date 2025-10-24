@@ -1,0 +1,196 @@
+<div id="Filter" class="modal fade bs-example-modal-xl" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true"
+     data-bs-scroll="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="myModalLabel">Filters</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="createProductForm" method="POST" action="/admin/products/create">
+                <div class="modal-body">
+                    <div class="col-xl-12">
+                        <h4 class="card-title">Shipping</h4>
+                        <div class="row g-2">
+                            <div class="col-xl-12">
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="btn-group" role="group"
+                                         aria-label="Basic checkbox toggle button group">
+                                        <input type="checkbox" class="btn-check" id="btncheck4" autocomplete="off">
+                                        <label class="btn btn-outline-primary" for="btncheck4">3 days or
+                                            less</label>
+
+                                        <input type="checkbox" class="btn-check" id="btncheck5" autocomplete="off">
+                                        <label class="btn btn-outline-primary" for="btncheck5">5 days or
+                                            less</label>
+
+                                        <input type="checkbox" class="btn-check" id="btncheck6" autocomplete="off">
+                                        <label class="btn btn-outline-primary" for="btncheck6">8 days or
+                                            less</label>
+                                    </div>
+                                </div>
+                            </div><!-- end col -->
+                        </div><!-- end row -->
+                        <div class="row g-2">
+                            <div class="col-xl-6">
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                               id="flexSwitchCheckDefault" checked>
+                                        <label class="form-check-label" for="flexSwitchCheckDefault">immediately
+                                            available only</label>
+                                    </div>
+                                </div><!-- end row -->
+                            </div><!-- end row -->
+                            <div class="col-xl-6">
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                               id="flexSwitchCheckDefault">
+                                        <label class="form-check-label" for="flexSwitchCheckDefault">returnable
+                                            only</label>
+                                    </div>
+                                </div><!-- end row -->
+                            </div><!-- end row -->
+                        </div><!-- end row -->
+
+                    </div><!-- end col -->
+                    <div class="col-xl-12">
+                        <h4 class="card-title">Media</h4>
+                        <div class="row g-2">
+                            <div class="col-xl-6">
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                               id="flexSwitchCheckDefault">
+                                        <label class="form-check-label" for="flexSwitchCheckDefault">only stones with
+                                            images</label>
+                                    </div>
+                                </div><!-- end row -->
+                            </div><!-- end row -->
+                            <div class="col-xl-6">
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch"
+                                               id="flexSwitchCheckDefault">
+                                        <label class="form-check-label" for="flexSwitchCheckDefault">only stones with
+                                            video</label>
+                                    </div>
+                                </div><!-- end row -->
+                            </div><!-- end row -->
+                        </div><!-- end row -->
+
+                    </div><!-- end col -->
+
+                    <%- include ('./certificates') %>
+                    <%- include ('./shapes') %>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Prix</label>
+                        <input type="number" class="form-control" id="price" name="price" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="carat" class="form-label">Carat</label>
+                        <input type="number" step="0.01" class="form-control" id="carat" name="carat" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label for="shape" class="form-label">Forme</label>
+                            <select class="form-select" id="shape" name="shape" required>
+                                <option value="">Choisir...</option>
+                                <option value="Round">Round</option>
+                                <option value="Princess">Princess</option>
+                                <option value="Emerald">Emerald</option>
+                                <option value="Asscher">Asscher</option>
+                                <option value="Marquise">Marquise</option>
+                                <option value="Oval">Oval</option>
+                                <option value="Radiant">Radiant</option>
+                                <option value="Pear">Pear</option>
+                                <option value="Cushion">Cushion</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="color" class="form-label">Couleur</label>
+                            <select class="form-select" id="color" name="color" required>
+                                <option value="">Choisir...</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="G">G</option>
+                                <option value="H">H</option>
+                                <option value="I">I</option>
+                                <option value="J">J</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="clarity" class="form-label">Clarté</label>
+                            <select class="form-select" id="clarity" name="clarity" required>
+                                <option value="">Clarté</option>
+                                <option value="FL">FL</option>
+                                <option value="IF">IF</option>
+                                <option value="VVS1">VVS1</option>
+                                <option value="VVS2">VVS2</option>
+                                <option value="VS1">VS1</option>
+                                <option value="VS2">VS2</option>
+                                <option value="SI1">SI1</option>
+                                <option value="SI2">SI2</option>
+                                <option value="I1">I1</option>
+                                <option value="I2">I2</option>
+                                <option value="I3">I3</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label for="cut" class="form-label">Cut</label>
+                            <select class="form-select" id="cut" name="cut" required>
+                                <option value="">Choisir...</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="polish" class="form-label">Polish</label>
+                            <select class="form-select" id="polish" name="polish" required>
+                                <option value="">Choisir...</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label for="symmetry" class="form-label">Symmetry</label>
+                            <select class="form-select" id="symmetry" name="symmetry" required>
+                                <option value="">Choisir...</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Very Good">Very Good</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fluorescence" class="form-label">Fluorescence</label>
+                        <select class="form-select" id="fluorescence" name="fluorescence" required>
+                            <option value="">Choisir...</option>
+                            <option value="None">None</option>
+                            <option value="Faint">Faint</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Strong">Strong</option>
+                            <option value="Very Strong">Very Strong</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="certificate" class="form-label">Certificat</label>
+                        <input type="text" class="form-control" id="certificate" name="certificate" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary waves-effect" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->

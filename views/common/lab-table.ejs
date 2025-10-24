@@ -1,0 +1,147 @@
+<%- contentFor('HeaderCss') %>
+
+<%- include("../partials/title-meta", {"title": "Admin Products"}) %>
+<!-- gridjs css -->
+<link rel="stylesheet" href="/assets/libs/gridjs/theme/mermaid.min.css">
+
+<%- contentFor('body') %>
+<%- include("../partials/page-title", {"pagetitle": "Tables", "title": "Admin Products"}) %>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Admin Products</h4>
+            </div><!-- end card header -->
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+
+                        <select id="shape" class="form-select" required>
+                            <option value="">Forme...</option>
+                            <option>Round</option>
+                            <option>Princess</option>
+                            <option>Emerald</option>
+                            <option>Asscher</option>
+                            <option>Marquise</option>
+                            <option>Oval</option>
+                            <option>Radiant</option>
+                            <option>Pear</option>
+                            <option>Heart</option>
+                            <option>Cushion</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="carat" class="form-select" required>
+                            <option value="">Carat...</option>
+                            <option>0.5</option>
+                            <option>1</option>
+                            <option>1.5</option>
+                            <option>2</option>
+                            <option>2.5</option>
+                            <option>3</option>
+                            <option>3.5</option>
+                            <option>4</option>
+                            <option>4.5</option>
+                            <option>5</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input id="price-result" type="text" class=" form-control-sm fw-bold text-primary text-center" readonly style="width:100px;" value="">
+
+                    </div>
+                </div>
+            </div>
+            <div id="table-gridjs"></div>
+        </div>
+        <!-- end card body -->
+    </div>
+    <!-- end card -->
+</div>
+<!-- end col -->
+</div>
+<!-- end row -->
+
+
+<%- contentFor('FooterJs') %>
+<!-- gridjs js -->
+<script src="/assets/libs/gridjs/gridjs.umd.js"></script>
+<style>
+    .table-striped tbody tr:nth-child(even) {
+        background-color: #f8f9fa !important;
+    }
+
+    .table-striped tbody tr:nth-child(odd) {
+        background-color: #ffffff !important;
+    }
+
+
+    .table-striped tbody td {
+        background-color: #ffffff00 !important;
+    }
+</style>
+<script>
+    const productColumns = [
+        "Carat",
+        "Round",
+        "Princess",
+        "Emerald",
+        "Asscher",
+        "Marquise",
+        "Oval",
+        "Radiant",
+        "Pear",
+        "Heart",
+        "Cushion"
+    ];
+
+    let gridInstance = null;
+    const productData = [
+        [0.5, 290, 440, 446, "#VALUE!", 340, 394, "#VALUE!", 360, 400, 368],
+        [1, 274, 304, 270, 312, 292, 300, 260, 272, 284, 278],
+        [1.5, 300, 312, 262, 324, 300, 306, 276, 294, 284, 284],
+        [2, 320, 316, 272, 330, 326, 304, 278, 316, 300, 312],
+        [2.5, 310, 318, 284, 324, 410, 306, 300, 316, 294, 350],
+        [3, 334, 312, 308, 330, 382, 310, 308, 320, 300, 320],
+        [3.5, 334, 340, 340, 320, 450, 308, 326, 362, 304, 360],
+        [4, 330, 332, 312, 300, 382, 312, 308, 370, 316, 308],
+        [4.5, 334, 500, 336, 380, 360, 340, 350, 408, 380, 440],
+        [5, 380, 380, 346, 350, 354, 356, 346, 464, 402, 412]
+    ];
+
+    new gridjs.Grid({
+        columns: productColumns,
+        pagination: {limit: 20},
+        sort: true,
+        data: productData,
+        className: {
+            table: 'table-striped'
+        }
+    }).render(document.getElementById("table-gridjs"));
+
+    function calculatePrice() {
+        const shape = document.getElementById('shape').value;
+        const carat = parseFloat(document.getElementById('carat').value);
+        const shapeIndex = productColumns.indexOf(shape);
+        const caratIndex = productData.findIndex(row => row[0] === carat);
+        let result = document.getElementById('price-result');
+        if (shapeIndex > 0 && caratIndex >= 0) {
+            const unitPrice = productData[caratIndex][shapeIndex];
+            if (isNaN(unitPrice) || unitPrice === "#VALUE!") {
+                result.value = "Prix non disponible";
+            } else {
+                const totalPrice = unitPrice * carat;
+                result.value = totalPrice + " €";
+            }
+        } else {
+            result.value = "";
+        }
+    }
+
+    document.getElementById('shape').addEventListener('change', calculatePrice);
+    document.getElementById('carat').addEventListener('change', calculatePrice);
+
+</script>
+
+
+

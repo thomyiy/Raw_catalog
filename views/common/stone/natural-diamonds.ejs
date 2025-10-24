@@ -1,0 +1,89 @@
+
+<%- contentFor('HeaderCss') %>
+
+<%- include("../../partials/title-meta", {"title": "Natural Diamonds"}) %>
+<!-- gridjs css -->
+<link rel="stylesheet" href="/assets/libs/gridjs/theme/mermaid.min.css">
+<%- contentFor('body') %>
+<%- include("../../partials/page-title", {"pagetitle": "Stone", "title": "Natural Diamonds"}) %>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Natural Diamonds</h4>
+            </div><!-- end card header -->
+            <div class="card-body">
+                <button type="button" class="btn btn-primary waves-effect waves-light mb-3" data-bs-toggle="modal"
+                        data-bs-target="#Filter">Filters
+                </button>
+                <%- include ('./filter/diamond-filter') %>
+                <%- include ('./stone-table') %>
+            </div>
+            <!-- end card body -->
+        </div>
+        <!-- end card -->
+    </div>
+    <!-- end col -->
+</div>
+<!-- end row -->
+
+<%- contentFor('FooterJs') %>
+<!-- gridjs js -->
+<script src="/assets/libs/gridjs/gridjs.umd.js"></script>
+
+<script>
+    const productColumns = [
+        "price",
+        "carat",
+        "shape",
+        "color",
+        "clarity",
+        "cut",
+        "polish",
+        "symmetry",
+        "fluorescence",
+        "certificate",
+        "certificateNumber",
+        "action"
+    ];
+
+    const products = <%- JSON.stringify(products) %>;
+    const data = products.map(p => [
+        p.price,
+        p.carat,
+        p.shape,
+        p.color,
+        p.clarity,
+        p.cut,
+        p.polish,
+        p.symmetry,
+        p.fluorescence,
+        p.certificate,
+        p.certificateNumber,
+        gridjs.html(`<a href="/products/${encodeURIComponent(p._id)}" class="btn btn-sm btn-info">Détail</a>`)
+    ]);
+
+    let gridInstance = null;
+
+    function renderGrid() {
+        if (gridInstance) {
+            gridInstance.destroy();
+        }
+        gridInstance = new gridjs.Grid({
+            columns: productColumns,
+            pagination: {limit: 20},
+            sort: true,
+            data: data,
+            className: {
+                table: 'table-striped'
+            }
+        });
+        gridInstance.render(document.getElementById("table-gridjs"));
+    }
+
+    renderGrid();
+</script>
+
+
+
